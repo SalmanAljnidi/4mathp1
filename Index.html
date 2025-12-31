@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مراجعة مهارات الرياضيات - رابع ابتدائي (الفصل الأول)</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root{
+      --bg1:#0b1220;
+      --bg2:#0f1b33;
+      --card:#111c33cc;
+      --card2:#0e1730cc;
+      --text:#f3f6ff;
+      --muted:#cbd5f7;
+      --accent:#7c5cff;
+      --accent2:#22c55e;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 500px at 80% -10%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(900px 500px at 10% 0%, rgba(34,197,94,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .container{
+      width:min(1100px, 92vw);
+      margin:0 auto;
+      padding:28px 0 46px;
+    }
+
+    .hero{
+      border:1px solid var(--border);
+      background: linear-gradient(135deg, rgba(124,92,255,.18), rgba(34,197,94,.10));
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding:22px 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(600px 200px at 30% 10%, rgba(255,255,255,.12), transparent 55%),
+        radial-gradient(700px 280px at 80% 70%, rgba(124,92,255,.18), transparent 60%);
+      pointer-events:none;
+    }
+    .hero-inner{position:relative; display:grid; gap:10px}
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      width:fit-content;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+      font-weight:600;
+      font-size:14px;
+    }
+    .badge i{color: var(--accent2)}
+    h1{
+      margin:0;
+      font-size: clamp(20px, 3.2vw, 30px);
+      line-height:1.35;
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      line-height:1.7;
+      font-size: 15.5px;
+    }
+
+    .nav{
+      margin-top:14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .chip{
+      padding:9px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight:700;
+      font-size:14px;
+      transition: .2s ease;
+    }
+    .chip:hover{transform: translateY(-1px); background: rgba(255,255,255,.10)}
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+
+    .section{
+      grid-column: 1 / -1;
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      overflow:hidden;
+      background: rgba(0,0,0,.16);
+      box-shadow: 0 10px 28px rgba(0,0,0,.22);
+    }
+    .section-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px 14px;
+      background: linear-gradient(90deg, rgba(124,92,255,.16), rgba(255,255,255,.04));
+      border-bottom:1px solid var(--border);
+    }
+    .sec-title{
+      margin:0;
+      font-size: 16px;
+      font-weight:900;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .sec-title i{color: var(--accent)}
+    .sec-note{
+      color: var(--muted);
+      font-size: 13px;
+      font-weight:700;
+      opacity:.95;
+      white-space:nowrap;
+    }
+
+    .cards{
+      padding:14px;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+
+    .card{
+      grid-column: span 6;
+      border:1px solid var(--border);
+      border-radius: 16px;
+      overflow:hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.10));
+    }
+    @media (max-width: 860px){
+      .card{grid-column: span 12;}
+      .sec-note{display:none;}
+    }
+
+    .card-top{
+      padding:12px 12px 10px;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      background: rgba(0,0,0,.12);
+      border-bottom:1px solid var(--border);
+    }
+    .card-title{
+      margin:0;
+      font-size:15.5px;
+      font-weight:900;
+      line-height:1.5;
+    }
+    .meta{
+      color: var(--muted);
+      font-size: 13px;
+      font-weight:700;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .meta .dot{opacity:.55}
+    .btns{
+      margin-top:6px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 11px;
+      border-radius: 12px;
+      border:1px solid var(--border);
+      background: rgba(124,92,255,.14);
+      font-weight:900;
+      font-size: 13.5px;
+      transition:.2s ease;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(124,92,255,.22);}
+    .btn.secondary{
+      background: rgba(255,255,255,.06);
+    }
+    .btn.secondary:hover{background: rgba(255,255,255,.10);}
+
+    .video{
+      aspect-ratio: 16/9;
+      width:100%;
+      background: #000;
+    }
+    iframe{width:100%; height:100%; border:0}
+
+    footer{
+      margin-top:18px;
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(0,0,0,.18);
+      box-shadow: var(--shadow);
+      padding:16px 14px;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .rights{
+      font-weight:900;
+      color: var(--text);
+      line-height:1.7;
+    }
+    .social{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .icon-btn{
+      width:44px; height:44px;
+      border-radius: 14px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      transition:.2s ease;
+    }
+    .icon-btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.10)}
+    .icon-btn i{font-size:18px}
+    .whatsapp i{color:#25D366}
+    .snap i{color:#fffc00; text-shadow: 0 0 10px rgba(255,252,0,.25)}
+    .youtube i{color:#ff0033}
+
+    .mini{
+      margin-top:10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight:700;
+      line-height:1.8;
+      opacity:.95;
+    }
+    .to-top{
+      position:fixed;
+      left:16px;
+      bottom:16px;
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 14px 34px rgba(0,0,0,.35);
+      opacity:.92;
+    }
+    .to-top:hover{opacity:1; transform: translateY(-1px)}
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- العبارة في الأعلى (كما طلبت) -->
+    <header class="hero" id="top">
+      <div class="hero-inner">
+        <div class="badge">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>الصف الرابع الابتدائي • الفصل الدراسي الأول</span>
+        </div>
+
+        <h1>مراجعة لأهم مهارات الرياضيات للصف الرابع خلال الفصل الاول ولاتغني عن الكتاب</h1>
+        <p class="subtitle">
+          هنا ستجد جميع مقاطع الشرح مرتبة حسب الفصول، اضغط على أي فصل ثم شاهد المقطع مباشرة داخل الصفحة.
+        </p>
+
+        <nav class="nav" aria-label="فهرس الفصول">
+          <a class="chip" href="#ch1">الفصل الأول</a>
+          <a class="chip" href="#ch2">الفصل الثاني</a>
+          <a class="chip" href="#ch3">الفصل الثالث</a>
+          <a class="chip" href="#ch4">الفصل الرابع</a>
+          <a class="chip" href="#ch5">الفصل الخامس</a>
+          <a class="chip" href="#ch6">الفصل السادس</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="grid">
+
+      <!-- الفصل الأول -->
+      <section class="section" id="ch1">
+        <div class="section-head">
+          <h2 class="sec-title"><i class="fa-solid fa-layer-group"></i> ⬅️ الفصل الأول ( القيمة المنزلية )</h2>
+          <div class="sec-note">مقطع واحد</div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <h3 class="card-title">القيمة المنزلية</h3>
+              <div class="meta">
+                <span><i class="fa-brands fa-youtube"></i> يوتيوب</span>
+                <span class="dot">•</span>
+                <span>شرح مبسّط ومركز</span>
+              </div>
+              <div class="btns">
+                <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=F5sVaVwnRww">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> مشاهدة على يوتيوب
+                </a>
+                <a class="btn secondary" href="#top"><i class="fa-solid fa-house"></i> أعلى الصفحة</a>
+              </div>
+            </div>
+            <div class="video">
+              <iframe
+                src="https://www.youtube.com/embed/F5sVaVwnRww"
+                title="القيمة المنزلية"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- الفصل الثاني -->
+      <section class="section" id="ch2">
+        <div class="section-head">
+          <h2 class="sec-title"><i class="fa-solid fa-plus-minus"></i> ⬅️ الفصل الثاني ( الطرح والجمع )</h2>
+          <div class="sec-note">مقطعين</div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <h3 class="card-title">الطرح والجمع (1)</h3>
+              <div class="meta">
+                <span><i class="fa-brands fa-youtube"></i> يوتيوب</span>
+                <span class="dot">•</span>
+                <span>تمارين + أمثلة</span>
+              </div>
+              <div class="btns">
+                <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=rfWeJX9nk3A">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> مشاهدة على يوتيوب
+                </a>
+              </div>
+            </div>
+            <div class="video">
+              <iframe
+                src="https://www.youtube.com/embed/rfWeJX9nk3A"
+                title="الطرح والجمع (1)"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3 class="card-title">الطرح والجمع (2)</h3>
+              <div class="meta">
+                <span><i class="fa-brands fa-youtube"></i> يوتيوب</span>
+                <span class="dot">•</span>
+                <span>تعزيز المهارة</span>
+              </div>
+              <div class="btns">
+                <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=JafwsQs9My0">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> مشاهدة على يوتيوب
+                </a>
+              </div>
+            </div>
+            <div class="video">
+              <iframe
+                src="https://www.youtube.com/embed/JafwsQs9My0"
+                title="الطرح والجمع (2)"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- الفصل الثالث -->
+      <section class="section" id="ch3">
+        <div class="section-head">
+          <h2 class="sec-title"><i class="fa-solid fa-chart-column"></i> ⬅️ الفصل الثالث ( تنظيم البيانات وعرضها وتفسيرها )</h2>
+          <div class="sec-note">مقطع واحد</div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <h3 class="card-title">تنظيم البيانات وعرضها وتفسيرها</h3>
+              <div class="meta">
+                <span><i class="fa-brands fa-youtube"></i> يوتيوب</span>
+                <span class="dot">•</span>
+                <span>جداول ورسوم</span>
+              </div>
+              <div class="btns">
+                <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=03lxG6GeS_Y">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> مشاهدة على يوتيوب
+                </a>
+              </div>
+            </div>
+            <div class="video">
+              <iframe
+                src="https://www.youtube.com/embed/03lxG6GeS_Y"
+                title="تنظيم البيانات وعرضها وتفسيرها"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- الفصل الرابع -->
+      <section class="section" id="ch4">
+        <div class="section-head">
+          <h2 class="sec-title"><i class="fa-solid fa-shapes"></i> ⬅️ الفصل الرابع ( الأنماط والجبر )</h2>
+          <div class="sec-note">مقطع واحد</div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <h3 class="card-title">الأنماط والجبر</h3>
+              <div class="meta">
+                <span><i class="fa-brands fa-youtube"></i> يوتيوب</span>
+                <span class="dot">•</span>
+                <span>مفاهيم أساسية</span>
+              </div>
+              <div class="btns">
+                <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=dNUykejTknA">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> مشاهدة على يوتيوب
+                </a>
+              </div>
+            </div>
+            <div class="video">
+              <iframe
+                src="https://www.youtube.com/embed/dNUykejTknA"
+                title="الأنماط والجبر"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- الفصل الخامس -->
+      <section class="section" id="ch5">
+        <div class="section-head">
+          <h2 class="sec-title"><i class="fa-solid fa-xmark"></i> ⬅️ الفصل الخامس ( الضرب في عدد من رقم واحد )</h2>
+          <div class="sec-note">مقطع واحد</div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <h3 class="card-title">الضرب في عدد من رقم واحد</h3>
+              <div class="meta">
+                <span><i class="fa-brands fa-youtube"></i> يوتيوب</span>
+                <span class="dot">•</span>
+                <span>خطوات واضحة</span>
+              </div>
+              <div class="btns">
+                <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=pBqZM93KoMo">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> مشاهدة على يوتيوب
+                </a>
+              </div>
+            </div>
+            <div class="video">
+              <iframe
+                src="https://www.youtube.com/embed/pBqZM93KoMo"
+                title="الضرب في عدد من رقم واحد"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- الفصل السادس -->
+      <section class="section" id="ch6">
+        <div class="section-head">
+          <h2 class="sec-title"><i class="fa-solid fa-2"></i> ⬅️ الفصل السادس ( الضرب في عدد من رقمين )</h2>
+          <div class="sec-note">مقطع واحد</div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-top">
+              <h3 class="card-title">الضرب في عدد من رقمين</h3>
+              <div class="meta">
+                <span><i class="fa-brands fa-youtube"></i> يوتيوب</span>
+                <span class="dot">•</span>
+                <span>تطبيقات وتمارين</span>
+              </div>
+              <div class="btns">
+                <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=iIRmeRouQy8">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> مشاهدة على يوتيوب
+                </a>
+              </div>
+            </div>
+            <div class="video">
+              <iframe
+                src="https://www.youtube.com/embed/iIRmeRouQy8"
+                title="الضرب في عدد من رقمين"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>
+        <div class="rights">جميع الحقوق محفوظة لـ سلمان الجنيدي</div>
+        <div class="mini">هذه المقاطع للمراجعة والتذكير، ولا تُغني عن الكتاب والمنهج.</div>
+      </div>
+
+      <div class="social" aria-label="روابط التواصل">
+        <!-- WhatsApp: تحويل 00966... إلى wa.me/966... -->
+        <a class="icon-btn whatsapp" title="واتساب" target="_blank" rel="noopener"
+           href="https://wa.me/966566996166">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <a class="icon-btn snap" title="سناب شات" target="_blank" rel="noopener"
+           href="https://snapchat.com/t/9ULdnXlb">
+          <i class="fa-brands fa-snapchat"></i>
+        </a>
+
+        <a class="icon-btn youtube" title="يوتيوب" target="_blank" rel="noopener"
+           href="https://youtube.com/@salman_aljnidi?si=SJGT3FCd-Bm7Xpdt">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <a class="to-top" href="#top" title="أعلى الصفحة" aria-label="أعلى الصفحة">
+    <i class="fa-solid fa-arrow-up"></i>
+  </a>
+</body>
+</html>
